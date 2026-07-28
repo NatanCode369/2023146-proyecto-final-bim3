@@ -48,12 +48,6 @@ CREATE VIEW usuarios_view AS
         correo `Correo Institucional`,
         password `Contraseña`,
         rol `Rol` FROM usuarios;
-
-CREATE VIEW contactos_view AS
-    SELECT nombre `Nombre`,
-           telefono `Teléfono`,
-           correo `Correo`,
-           direccion `Dirección` FROM contactos;
     
 ################################################### CRUD Usuarios ############################################################
 DELIMITER $$
@@ -144,10 +138,15 @@ END $$
 DELIMITER ;
 
 DELIMITER $$
-CREATE PROCEDURE sp_ReadUsuarios()
-BEGIN
-SELECT * FROM contactos_view;
-END $$
+CREATE PROCEDURE sp_ReadUsuarios(IN id_usuario_p INT)
+    BEGIN
+        SELECT nombre `Nombre`,
+           telefono `Teléfono`,
+           correo `Correo`,
+           direccion `Dirección`
+        FROM contactos
+        WHERE  id_usuario = id_usuario_p;
+    END $$
 DELIMITER ;
 
 DELIMITER $$
