@@ -11,9 +11,6 @@ public class Repository {
      * Login del sistema.
      * Devuelve un Usuario si las credenciales existen.
      * En caso contrario devuelve null.
-     * @param username
-     * @param password
-     * @return 
      */
     public Usuario login(String username, String password) {
 
@@ -51,8 +48,6 @@ public class Repository {
 
     /**
      * Inserta un nuevo usuario.
-     * @param usuario
-     * @return 
      */
     public boolean registrarUsuario(Usuario usuario) {
 
@@ -83,8 +78,6 @@ public class Repository {
 
     /**
      * Comprueba si ya existe un username.
-     * @param username
-     * @return 
      */
     public boolean existeUsername(String username) {
 
@@ -110,8 +103,6 @@ public class Repository {
 
     /**
      * Comprueba si ya existe un correo.
-     * @param correo
-     * @return 
      */
     public boolean existeCorreo(String correo) {
 
@@ -137,11 +128,8 @@ public class Repository {
 
     }
 
-    /**
-     * Busca un usuario por username.
-     * @param username
-     * @return 
-     */
+    /*
+     //Busca un usuario por username.
     public Usuario buscarUsuario(String username) {
 
         String sql = "{CALL sp_FindUsuario(?)}";
@@ -171,11 +159,8 @@ public class Repository {
         return null;
     }
 
-    /**
-     * Actualiza la información de un usuario.
-     * @param usuario
-     * @return 
-     */
+
+     //Actualiza la información de un usuario.
     public boolean actualizarUsuario(Usuario usuario) {
 
         String sql = "{CALL sp_UpdateUsuario(?, ?, ?, ?, ?)}";
@@ -191,7 +176,7 @@ public class Repository {
             statement.setString(5, usuario.getUsername());
 
             return statement.executeUpdate() > 0;
-            
+
         } catch (SQLException exception) {
             System.out.println(exception.getMessage());
         }
@@ -199,11 +184,8 @@ public class Repository {
 
     }
 
-    /**
-     * Elimina un usuario.
-     * @param username
-     * @return 
-     */
+
+     //Elimina un usuario.
     public boolean eliminarUsuario(String username) {
 
         String sql = "{CALL sp_DeleteUsuario(?)}";
@@ -218,6 +200,6 @@ public class Repository {
             System.out.println(exception.getMessage());
         }
         return false;
-    }
+    } */
 
 }
