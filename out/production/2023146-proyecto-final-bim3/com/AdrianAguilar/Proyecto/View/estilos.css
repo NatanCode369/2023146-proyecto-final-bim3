@@ -1,0 +1,138 @@
+/* ==========================
+   CONTENEDOR PRINCIPAL
+========================== */
+
+.contenedor-main{
+    -fx-background-color: #153C6E;
+    -fx-background-radius: 30;
+}
+
+.contenedor-principal{
+    -fx-background-color: #b9bcda;
+    -fx-background-radius: 30;
+}
+
+/* ==========================
+   PANEL DEL FORMULARIO
+========================== */
+
+.right-box{
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+}
+
+/* ==========================
+   TÍTULO
+========================== */
+
+.titulo{
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+/* ==========================
+   LABELS
+========================== */
+
+.label-login{
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* ==========================
+   TEXTFIELD
+========================== */
+
+.cajas{
+
+    -fx-background-color: white;
+    -fx-border-color: #D0D0D0;
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+
+}
+
+/* ==========================
+   BOTÓN INGRESAR
+========================== */
+
+.btn-ingresar{
+
+    -fx-background-color:#0985C8;
+    -fx-text-fill:white;
+
+    -fx-background-radius:10;
+    -fx-border-radius:10;
+
+    -fx-font-family:"Segoe UI";
+    -fx-font-size:20px;
+    -fx-font-weight:bold;
+
+    -fx-cursor:hand;
+
+}
+
+.btn-ingresar:hover{
+
+    -fx-background-color:#A61919;
+
+    -fx-border-color:#4D0404;
+
+}
+
+/* ==========================
+   BOTÓN CERRAR
+========================== */
+
+.btn-cerrar{
+
+    -fx-background-color:red;
+
+    -fx-text-fill:white;
+
+    -fx-font-family:"Segoe UI";
+
+    -fx-font-size:15px;
+
+    -fx-background-radius:8;
+
+}
+
+.btn-cerrar:hover{
+
+    -fx-background-color:#A61919;
+
+}
+
+.error{
+    -fx-border-color: EE1111;
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+}
+
+.img {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-padding: 5;
+    -fx-border-width: 5;
+    -fx-border-color: #92162D;
+}
+
+.link-label {
+    -fx-text-fill: #1976D2;
+    -fx-font-size: 18px;
+}
+
+.link-label:hover{
+    -fx-underline: true;
+    -fx-text-fill: #1565C0;
+}
