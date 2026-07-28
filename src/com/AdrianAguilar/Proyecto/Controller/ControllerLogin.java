@@ -2,13 +2,13 @@ package com.AdrianAguilar.Proyecto.Controller;
 
 import com.AdrianAguilar.Proyecto.Model.AuthSistema;
 import com.AdrianAguilar.Proyecto.Model.Usuario;
-import com.AdrianAguilar.Proyecto.View.ViewLogin;
+import com.AdrianAguilar.Proyecto.View.LoginView;
 
 public class ControllerLogin {
-    ViewLogin vl;
+    LoginView vl;
     AuthSistema as;
 
-    public ControllerLogin(ViewLogin vl) {
+    public ControllerLogin(LoginView vl) {
         this.vl = vl;
         as = new AuthSistema();
     }

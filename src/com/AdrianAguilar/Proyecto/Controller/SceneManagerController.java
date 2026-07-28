@@ -1,9 +1,9 @@
 package com.AdrianAguilar.Proyecto.Controller;
 
 import com.AdrianAguilar.Proyecto.Model.Usuario;
-import com.AdrianAguilar.Proyecto.View.Menu;
-import com.AdrianAguilar.Proyecto.View.ViewLogin;
-import com.AdrianAguilar.Proyecto.View.ViewRegistro;
+import com.AdrianAguilar.Proyecto.View.MenuView;
+import com.AdrianAguilar.Proyecto.View.LoginView;
+import com.AdrianAguilar.Proyecto.View.RegistroView;
 import javafx.stage.Stage;
 
 public class SceneManagerController {
@@ -42,7 +42,7 @@ public class SceneManagerController {
     public void mostrarLogin(){
 
         verificarStage();
-        ViewLogin login = new ViewLogin();
+        LoginView login = new LoginView();
         login.login(stage);
 
     }
@@ -51,7 +51,7 @@ public class SceneManagerController {
     public void mostrarRegistro(){
 
         verificarStage();
-        ViewRegistro registro = new ViewRegistro();
+        RegistroView registro = new RegistroView();
         registro.registro(stage);
 
     }
@@ -60,8 +60,8 @@ public class SceneManagerController {
     public void mostrarMenu(Usuario usuario){
 
         verificarStage();
-        Menu menu = new Menu(usuario);
-        menu.menuBienvenida(stage);
+        MenuView menuView = new MenuView(usuario);
+        menuView.menuBienvenida(stage);
 
     }
 

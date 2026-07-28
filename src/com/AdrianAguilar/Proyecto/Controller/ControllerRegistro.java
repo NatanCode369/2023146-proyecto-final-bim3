@@ -3,14 +3,14 @@ package com.AdrianAguilar.Proyecto.Controller;
 import com.AdrianAguilar.Proyecto.Model.Repository;
 import com.AdrianAguilar.Proyecto.Model.Roles;
 import com.AdrianAguilar.Proyecto.Model.Usuario;
-import com.AdrianAguilar.Proyecto.View.ViewRegistro;
+import com.AdrianAguilar.Proyecto.View.RegistroView;
 
 public class ControllerRegistro {
 
-    private final ViewRegistro vr;
+    private final RegistroView vr;
     private final Repository repository;
 
-    public ControllerRegistro(ViewRegistro vr) {
+    public ControllerRegistro(RegistroView vr) {
         this.vr = vr;
         this.repository = new Repository();
     }
