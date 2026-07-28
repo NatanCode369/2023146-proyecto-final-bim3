@@ -77,12 +77,17 @@ public class RegistroView {
             cr.registrarUsuario();
         });
 
+        Label reenviarLogin = new Label("¿Ya tienes una cuenta? Inicia Sesión");
+        reenviarLogin.setWrapText(true);
+        reenviarLogin.setPrefHeight(30);
+        reenviarLogin.setCursor(Cursor.HAND);
+
         VBox cajaFormulario = new VBox(titulo,
                 labelNombreCompleto, cajaNombre,
                 labelUserName, cajaUserName,
                 labelCorreo, cajaCorreo,
                 labelPass, cajaPassWord,
-                labelConfirmPass, cajaConfirmPassword);
+                labelConfirmPass, cajaConfirmPassword, reenviarLogin);
         cajaFormulario.setSpacing(10);
 
         VBox rigthBox = new VBox(cajaFormulario, btnRegistrar);
@@ -151,6 +156,7 @@ public class RegistroView {
         btnRegistrar.getStyleClass().add("btn-ingresar");
         btnCerrarPrograma.getStyleClass().add("btn-cerrar");
         img1.getStyleClass().add("img");
+        reenviarLogin.getStyleClass().add("link-label");
 
         scene.setFill(Color.TRANSPARENT);
         primaryStage.setScene(scene);

@@ -1,5 +1,7 @@
 package com.AdrianAguilar.Proyecto.View;
 import com.AdrianAguilar.Proyecto.Controller.ControllerLogin;
+import com.AdrianAguilar.Proyecto.Model.ImageFactory;
+import com.AdrianAguilar.Proyecto.Model.Imagenes;
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Insets;
@@ -9,11 +11,12 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 
@@ -49,7 +52,13 @@ public class LoginView {
                 actionEvent -> cl.validarCredenciales()
         );
 
-        VBox cajaFormulario = new VBox(titulo, labelUserName, cajaUserName, labelPass, cajaPassWord);
+        Label reenviarRegistro = new Label("¿Ya tienes una cuenta? Inicia Sesión");
+        reenviarRegistro.setWrapText(true);
+        reenviarRegistro.setPrefHeight(30);
+        reenviarRegistro.setCursor(Cursor.HAND);
+
+        VBox cajaFormulario = new VBox(titulo, labelUserName, cajaUserName,
+                labelPass, cajaPassWord, reenviarRegistro);
         cajaFormulario.setSpacing(10);
 
         VBox rigthBox = new VBox(cajaFormulario, btnIngresar);
@@ -71,7 +80,7 @@ public class LoginView {
                 MouseEvent -> System.exit(0)
         );
 
-        /*ImageView img1 = new ImageView(ImageFactory.load(Imagenes.LOGO));
+        ImageView img1 = new ImageView(ImageFactory.load(Imagenes.LOGO));
         img1.setFitHeight(240);
         img1.setFitWidth(240);
         Rectangle clip = new Rectangle(img1.getFitWidth(), img1.getFitHeight());
@@ -79,7 +88,7 @@ public class LoginView {
         clip.setArcWidth(50);
         img1.setClip(clip);
         img1.setEffect(ds);
-        img1.setOnMouseEntered(mouseEvent -> animacionImagen(img1)); */
+        img1.setOnMouseEntered(mouseEvent -> animacionImagen(img1));
 
         AnchorPane contenedorMain = new AnchorPane(rigthBox, btnCerrarPrograma);
         contenedorMain.setPadding(new Insets(10));
@@ -114,7 +123,8 @@ public class LoginView {
         cajaPassWord.getStyleClass().add("cajas");
         btnIngresar.getStyleClass().add("btn-ingresar");
         btnCerrarPrograma.getStyleClass().add("btn-cerrar");
-        //img1.getStyleClass().add("img");
+        img1.getStyleClass().add("img");
+        reenviarRegistro.getStyleClass().add("link-label");
 
         scene.setFill(Color.TRANSPARENT);
         primaryStage.setScene(scene);
