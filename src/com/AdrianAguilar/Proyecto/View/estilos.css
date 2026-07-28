@@ -126,3 +126,13 @@
     -fx-border-width: 5;
     -fx-border-color: #92162D;
 }
+
+.link-label {
+    -fx-text-fill: #1976D2;
+    -fx-font-size: 18px;
+}
+
+.link-label:hover{
+    -fx-underline: true;
+    -fx-text-fill: #1565C0;
+}
