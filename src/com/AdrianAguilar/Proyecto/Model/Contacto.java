@@ -5,14 +5,17 @@ public class Contacto {
     private String nombreContacto;
     private String telefonoContacto;
     private String correoContacto;
-    private String usuarioIdContacto;
+    private String direccionContacto;
+    private int usuarioIdContacto;
 
-    public Contacto(int id, String nombreContacto, String telefonoContacto, String correoContacto, String usuarioIdContacto) {
+    public Contacto(int id, String nombreContacto, String telefonoContacto, String correoContacto
+            , int usuarioIdContacto, String direccionContacto) {
         this.id = id;
         this.nombreContacto = nombreContacto;
         this.telefonoContacto = telefonoContacto;
         this.correoContacto = correoContacto;
         this.usuarioIdContacto = usuarioIdContacto;
+        this.direccionContacto = direccionContacto;
     }
 
     public String getTelefonoContacto() {
@@ -39,11 +42,11 @@ public class Contacto {
         this.id = id;
     }
 
-    public String getUsuarioIdContacto() {
+    public int getUsuarioIdContacto() {
         return usuarioIdContacto;
     }
 
-    public void setUsuarioIdContacto(String usuarioIdContacto) {
+    public void setUsuarioIdContacto(int usuarioIdContacto) {
         this.usuarioIdContacto = usuarioIdContacto;
     }
 
@@ -53,5 +56,13 @@ public class Contacto {
 
     public void setCorreoContacto(String correoContacto) {
         this.correoContacto = correoContacto;
+    }
+
+    public String getDireccionContacto() {
+        return direccionContacto;
+    }
+
+    public void setDireccionContacto(String direccionContacto) {
+        this.direccionContacto = direccionContacto;
     }
 }
