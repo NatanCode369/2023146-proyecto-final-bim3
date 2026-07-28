@@ -5,7 +5,6 @@ import com.AdrianAguilar.Proyecto.Model.ImageFactory;
 import com.AdrianAguilar.Proyecto.Model.Imagenes;
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
-import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
