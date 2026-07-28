@@ -1,6 +1,8 @@
 package com.AdrianAguilar.Proyecto.View;
 
 import com.AdrianAguilar.Proyecto.Controller.ControllerRegistro;
+import com.AdrianAguilar.Proyecto.Model.ImageFactory;
+import com.AdrianAguilar.Proyecto.Model.Imagenes;
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
@@ -15,14 +17,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
-public class ViewRegistro {
+public class RegistroView {
     private double x, y;
     private TextField cajaNombre;
     private TextField cajaUserName;
@@ -31,7 +34,7 @@ public class ViewRegistro {
     private PasswordField cajaConfirmPassword;
     private final Alert alert = new Alert(Alert.AlertType.ERROR);
 
-    public ViewRegistro() {
+    public RegistroView() {
     }
 
     public void registro(Stage primaryStage) {
@@ -71,7 +74,7 @@ public class ViewRegistro {
         btnRegistrar.setPrefHeight(35);
         btnRegistrar.setPrefWidth(Double.MAX_VALUE);
         btnRegistrar.setCursor(Cursor.HAND);
-        btnRegistrar.setOnAction((ActionEvent e) -> {
+        btnRegistrar.setOnAction( ActionEvent -> {
             cr.registrarUsuario();
         });
 
@@ -102,7 +105,7 @@ public class ViewRegistro {
                 MouseEvent -> System.exit(0)
         );
 
-        /*ImageView img1 = new ImageView(ImageFactory.load(Imagenes.LOGO));
+        ImageView img1 = new ImageView(ImageFactory.load(Imagenes.LOGO));
         img1.setFitHeight(240);
         img1.setFitWidth(240);
         Rectangle clip = new Rectangle(img1.getFitWidth(), img1.getFitHeight());
@@ -110,7 +113,7 @@ public class ViewRegistro {
         clip.setArcWidth(50);
         img1.setClip(clip);
         img1.setEffect(ds);
-        img1.setOnMouseEntered(mouseEvent -> animacionImagen(img1));*/
+        img1.setOnMouseEntered(mouseEvent -> animacionImagen(img1));
 
         AnchorPane contenedorMain = new AnchorPane(rigthBox, btnCerrarPrograma);
         contenedorMain.setPadding(new Insets(10));
@@ -118,8 +121,8 @@ public class ViewRegistro {
         AnchorPane.setRightAnchor(rigthBox, 60.0);
         AnchorPane.setTopAnchor(btnCerrarPrograma, 15.0);
         AnchorPane.setRightAnchor(btnCerrarPrograma, 15.0);
-        /*AnchorPane.setTopAnchor(img1, 100.0);
-        AnchorPane.setLeftAnchor(img1, 70.0);*/
+        AnchorPane.setTopAnchor(img1, 100.0);
+        AnchorPane.setLeftAnchor(img1, 70.0);
         contenedorMain.setOnMousePressed(
                 mouseEvent -> {
                     x = mouseEvent.getScreenX() - primaryStage.getX();
@@ -148,7 +151,7 @@ public class ViewRegistro {
         cajaConfirmPassword.getStyleClass().add("cajas");
         btnRegistrar.getStyleClass().add("btn-ingresar");
         btnCerrarPrograma.getStyleClass().add("btn-cerrar");
-        //img1.getStyleClass().add("img");
+        img1.getStyleClass().add("img");
 
         scene.setFill(Color.TRANSPARENT);
         primaryStage.setScene(scene);

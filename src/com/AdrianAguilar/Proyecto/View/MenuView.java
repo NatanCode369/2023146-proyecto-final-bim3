@@ -20,14 +20,14 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class Menu {
+public class MenuView {
 
     private final Usuario usuario;
     VBox contenedorSecundario;
     static Button btnContinuar;
     double x, y;
 
-    public Menu(Usuario usuario) {
+    public MenuView(Usuario usuario) {
         this.usuario = usuario;
     }
 
@@ -51,7 +51,7 @@ public class Menu {
         ds.setOffsetY(5);
         btnContinuar.setEffect(ds);
 
-        /*ImageView imageView = new ImageView(ImageFactory.load(Imagenes.MENU));
+        ImageView imageView = new ImageView(ImageFactory.load(Imagenes.MENU));
         imageView.setFitWidth(170);
         imageView.setFitHeight(170);
         Rectangle clip = new Rectangle(imageView.getFitWidth(), imageView.getFitHeight());
@@ -59,7 +59,7 @@ public class Menu {
         clip.setArcWidth(150);
         imageView.setClip(clip);
         imageView.setEffect(ds);
-        imageView.setOnMouseEntered(mouseEvent -> animacionImagen(imageView));*/
+        imageView.setOnMouseEntered(mouseEvent -> animacionImagen(imageView));
 
         contenedorSecundario = new VBox( titulo, contenido, btnContinuar);
         contenedorSecundario.setPrefSize(500, 400);

@@ -17,13 +17,13 @@ import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 
-public class ViewLogin {
+public class LoginView {
     private double x, y;
     private TextField cajaUserName;
     private PasswordField cajaPassWord;
     private final Alert alert = new Alert(Alert.AlertType.ERROR);
 
-    public ViewLogin() {
+    public LoginView() {
     }
 
     public void login(Stage primaryStage) {
