@@ -128,52 +128,68 @@ public class Repository {
 
     }
 
-    /*
-     //Busca un usuario por username.
-    public Usuario buscarUsuario(String username) {
+    /**
+     * Inserta un nuevo usuario.
+     */
+    public boolean crearContacto(Contacto contacto) {
 
-        String sql = "{CALL sp_FindUsuario(?)}";
+        String sql = "{CALL sp_CreateUsuario(?, ?, ?, ?, ?)}";
 
         try (
+
                 Connection connection = Conexion.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)
+
         ) {
 
-            statement.setString(1, username);
-            ResultSet result = statement.executeQuery();
+            statement.setString(1, contacto.getNombreContacto());
+            statement.setString(2, contacto.getTelefonoContacto());
+            statement.setString(3, contacto.getCorreoContacto());
+            statement.setString(4, contacto.getDireccionContacto());
+            statement.setInt(5, contacto.getUsuarioIdContacto());
 
-            if (result.next()) {
-
-                return new Usuario(
-                        result.getString("username"),
-                        result.getString("password"),
-                        result.getString("correo"),
-                        result.getString("nombre_completo"),
-                        Roles.valueOf(result.getString("rol"))
-                );
-            }
+            return statement.executeUpdate() > 0;
 
         } catch (SQLException exception) {
             System.out.println(exception.getMessage());
         }
-        return null;
+
+        return false;
+
     }
 
-
-     //Actualiza la información de un usuario.
-    public boolean actualizarUsuario(Usuario usuario) {
-
-        String sql = "{CALL sp_UpdateUsuario(?, ?, ?, ?, ?)}";
+    public boolean cargarContactosUsuario(Contacto contacto){
+        String sql = "{CALL sp_ReadUsuarios(?)}";
 
         try (
                 Connection connection = Conexion.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)
         ) {
-            statement.setString(1, usuario.getNombreCompleto());
-            statement.setString(2, usuario.getCorreo());
-            statement.setString(3, usuario.getPassword());
-            statement.setString(4, usuario.getRol().name());
-            statement.setString(5, usuario.getUsername());
+            statement.setInt(1, contacto.getUsuarioIdContacto());
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException exception) {
+            System.out.println(exception.getMessage());
+        }
+        return false;
+    }
+
+     //Actualiza la información de un usuario.
+    public boolean actualizarUsuario(Contacto contacto) {
+
+        String sql = "{CALL sp_UpdateUsuario(?, ?, ?, ?, ?, ?)}";
+
+        try (
+                Connection connection = Conexion.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)
+        ) {
+            statement.setString(1, contacto.getNombreContacto());
+            statement.setString(2, contacto.getTelefonoContacto());
+            statement.setString(3, contacto.getCorreoContacto());
+            statement.setString(4, contacto.getDireccionContacto());
+            statement.setInt(5, contacto.getId());
+            statement.setInt(6, contacto.getUsuarioIdContacto());
 
             return statement.executeUpdate() > 0;
 
@@ -186,20 +202,21 @@ public class Repository {
 
 
      //Elimina un usuario.
-    public boolean eliminarUsuario(String username) {
+    public boolean eliminarUsuario(Contacto contacto) {
 
-        String sql = "{CALL sp_DeleteUsuario(?)}";
+        String sql = "{CALL sp_DeleteUsuario(?, ?)}";
 
         try (
                 Connection connection = Conexion.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)
         ) {
-            statement.setString(1, username);
+            statement.setInt(1, contacto.getId());
+            statement.setInt(2, contacto.getUsuarioIdContacto());
             return statement.executeUpdate() > 0;
         } catch (SQLException exception) {
             System.out.println(exception.getMessage());
         }
         return false;
-    } */
+    }
 
 }
