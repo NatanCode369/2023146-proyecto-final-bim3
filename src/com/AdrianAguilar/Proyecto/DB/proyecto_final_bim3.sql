@@ -14,7 +14,7 @@ CREATE TABLE contactos(
     id_contacto INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     telefono VARCHAR(20) NOT NULL CHECK (length(telefono) = 8),
-    correo VARCHAR(100) NOT NULL CHECK(length(correo) > 8) UNIQUE,
+    correo VARCHAR(100) NOT NULL CHECK(length(correo) > 8),
     direccion VARCHAR(150) NOT NULL,
     id_usuario INT,
     FOREIGN KEY(id_usuario) REFERENCES usuarios(id)
@@ -24,7 +24,7 @@ CREATE TABLE contactos(
 
 INSERT INTO usuarios(nombre_completo, username, correo, password, rol)
 	VALUES ('Adrián Aguilar', 'adrian_aguilar', 'aaguilar-2023146@kinal.edu.gt', '2023146', 'USER');
-    
+
 INSERT INTO usuarios(nombre_completo, username, correo, password, rol)
 	VALUES ('Eduardo Marroquín', 'eduardo_marroquin', 'emarroquin-2023206@kinal.edu.gt', '2023206', 'ADMIN');
 
@@ -48,7 +48,7 @@ CREATE VIEW usuarios_view AS
         correo `Correo Institucional`,
         password `Contraseña`,
         rol `Rol` FROM usuarios;
-    
+
 ################################################### CRUD Usuarios ############################################################
 DELIMITER $$
 CREATE PROCEDURE sp_CreateUsuario(IN nombre_completo_p VARCHAR(100),
@@ -124,13 +124,11 @@ DELIMITER ;
 
 ################################################### CRUD Contactos #####################################################
 DELIMITER $$
-CREATE PROCEDURE sp_CreateContacto(DELIMITER $$
-    CREATE PROCEDURE sp_CreateUsuario(IN nombre_p VARCHAR(100),
+CREATE PROCEDURE sp_CreateContacto(IN nombre_p VARCHAR(100),
                                     IN telefono_p VARCHAR(20),
                                     IN correo_p VARCHAR(100),
                                     IN direccion_p VARCHAR(150),
                                     IN id_usuario_p INT)
-    )
     BEGIN
     INSERT INTO contactos(nombre, telefono, correo, direccion, id_usuario)
     VALUES (nombre_p, telefono_p, correo_p, direccion_p, id_usuario_p);
@@ -138,7 +136,7 @@ END $$
 DELIMITER ;
 
 DELIMITER $$
-CREATE PROCEDURE sp_ReadUsuarios(IN id_usuario_p INT)
+CREATE PROCEDURE sp_ReadContactos(IN id_usuario_p INT)
     BEGIN
         SELECT nombre `Nombre`,
            telefono `Teléfono`,
@@ -150,7 +148,7 @@ CREATE PROCEDURE sp_ReadUsuarios(IN id_usuario_p INT)
 DELIMITER ;
 
 DELIMITER $$
-CREATE PROCEDURE sp_UpdateUsuario(IN nombre_p VARCHAR(100),
+CREATE PROCEDURE sp_UpdateContacto(IN nombre_p VARCHAR(100),
                                   IN telefono_p VARCHAR(20),
                                   IN correo_p VARCHAR(100),
                                   IN direccion_p VARCHAR(150),
@@ -168,7 +166,7 @@ CREATE PROCEDURE sp_UpdateUsuario(IN nombre_p VARCHAR(100),
 DELIMITER ;
 
 DELIMITER $$
-CREATE PROCEDURE sp_DeleteUsuario(IN id_contacto_p INT,
+CREATE PROCEDURE sp_DeleteContacto(IN id_contacto_p INT,
                                   IN id_usuario_p INT)
 BEGIN
 DELETE FROM contactos
