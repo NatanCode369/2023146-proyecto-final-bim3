@@ -56,6 +56,7 @@ public class LoginView {
         reenviarRegistro.setWrapText(true);
         reenviarRegistro.setPrefHeight(30);
         reenviarRegistro.setCursor(Cursor.HAND);
+        reenviarRegistro.setOnMouseClicked( e -> cl.volverRegistro());
 
         VBox cajaFormulario = new VBox(titulo, labelUserName, cajaUserName,
                 labelPass, cajaPassWord, reenviarRegistro);

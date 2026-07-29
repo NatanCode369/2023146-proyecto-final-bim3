@@ -1,8 +1,8 @@
 package com.AdrianAguilar.Proyecto.Model;
 
 public enum Imagenes {
-    LOGO("/Resources/Images/descarga1.jpg"),
-    MENU("/Resources/Images/descarga.jpg");
+    LOGO("../Resources/Images/descarga1.jpg"),
+    MENU("../Resources/Images/descarga.jpg");
 
     private final String ruta;
 

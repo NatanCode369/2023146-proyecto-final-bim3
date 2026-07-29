@@ -46,6 +46,10 @@ public class ControllerLogin {
         vl.mostrarAlert();
     }
 
+    public void volverRegistro() {
+        SceneManagerController.getInstance().mostrarRegistro();
+    }
+
     public void mostrarError1() {
         vl.agregarEstiloError();
         vl.effectShake(vl.getCajaPassWord(), vl.getCajaUserName());

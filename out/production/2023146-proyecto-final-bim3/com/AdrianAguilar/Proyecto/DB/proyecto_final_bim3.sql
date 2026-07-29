@@ -48,12 +48,6 @@ CREATE VIEW usuarios_view AS
         correo `Correo Institucional`,
         password `Contraseña`,
         rol `Rol` FROM usuarios;
-
-CREATE VIEW contactos_view AS
-    SELECT nombre `Nombre`,
-           telefono `Teléfono`,
-           correo `Correo`,
-           direccion `Dirección` FROM contactos;
     
 ################################################### CRUD Usuarios ############################################################
 DELIMITER $$
@@ -144,10 +138,15 @@ END $$
 DELIMITER ;
 
 DELIMITER $$
-CREATE PROCEDURE sp_ReadUsuarios()
-BEGIN
-SELECT * FROM contactos_view;
-END $$
+CREATE PROCEDURE sp_ReadUsuarios(IN id_usuario_p INT)
+    BEGIN
+        SELECT nombre `Nombre`,
+           telefono `Teléfono`,
+           correo `Correo`,
+           direccion `Dirección`
+        FROM contactos
+        WHERE  id_usuario = id_usuario_p;
+    END $$
 DELIMITER ;
 
 DELIMITER $$
@@ -157,15 +156,15 @@ CREATE PROCEDURE sp_UpdateUsuario(IN nombre_p VARCHAR(100),
                                   IN direccion_p VARCHAR(150),
                                   IN id_contacto_p INT,
                                   IN id_usuario_p INT)
-BEGIN
-UPDATE contactos
-SET nombre = nombre_p,
-    telefono = telefono_p,
-    correo = correo_p,
-    direccion = direccion_p
-WHERE id_contacto = contactos.id_contacto_p
-    AND id_usuario = id_usuario_p ;
-END $$
+    BEGIN
+        UPDATE contactos
+        SET nombre = nombre_p,
+            telefono = telefono_p,
+            correo = correo_p,
+            direccion = direccion_p
+        WHERE id_contacto = contactos.id_contacto_p
+            AND id_usuario = id_usuario_p ;
+    END $$
 DELIMITER ;
 
 DELIMITER $$
@@ -175,11 +174,5 @@ BEGIN
 DELETE FROM contactos
 WHERE id_contacto = contactos.id_contacto_p
   AND id_usuario = id_usuario_p ;
-END $$
-DELIMITER ;
-
-BEGIN
-INSERT INTO usuarios(nombre_completo, username, correo, password, rol)
-VALUES (nombre_completo_p, username_p, correo_p, password_p, rol_p);
 END $$
 DELIMITER ;

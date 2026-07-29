@@ -81,6 +81,7 @@ public class RegistroView {
         reenviarLogin.setWrapText(true);
         reenviarLogin.setPrefHeight(30);
         reenviarLogin.setCursor(Cursor.HAND);
+        reenviarLogin.setOnMouseClicked( e -> cr.volverLogin());
 
         VBox cajaFormulario = new VBox(titulo,
                 labelNombreCompleto, cajaNombre,
