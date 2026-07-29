@@ -116,7 +116,15 @@ public class MenuView {
         contenedorPrincipal.setPrefSize(650, 400);
 
         // Aplicaciónde estilos CSS
-
+        btnCrearContacto.getStyleClass().add("action-button");
+        btnEditarContacto.getStyleClass().add("action-button");
+        btnEliminarContacto.getStyleClass().add("action-button");
+        btnCerrarSesion.getStyleClass().add("danger-button");
+        tituloFormulario.getStyleClass().add("form-title");
+        titutloContenedor.getStyleClass().add("section-title");
+        barraSuperior.getStyleClass().add("custom-toolbar");
+        formulario.getStyleClass().add("form-container");
+        contenedorTabla.getStyleClass().add("table-container");
 
         //Creación de la escena y configuración del Stage
         Scene scene = new Scene(contenedorPrincipal);
