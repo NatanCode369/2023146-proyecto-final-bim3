@@ -57,9 +57,9 @@ public class SceneManagerController {
     }
 
     // MENU
-    public void mostrarMenu(Contacto contacto){
+    public void mostrarMenu(){
         verificarStage();
-        MenuView menuView = new MenuView(contacto);
+        MenuView menuView = new MenuView();
         menuView.initialize();
         menuView.menuBienvenida(stage);
 

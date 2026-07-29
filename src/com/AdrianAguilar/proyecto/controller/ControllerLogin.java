@@ -1,12 +1,14 @@
 package com.AdrianAguilar.proyecto.controller;
 
-import com.AdrianAguilar.proyecto.model.Contacto;
 import com.AdrianAguilar.proyecto.model.Repository;
+import com.AdrianAguilar.proyecto.model.Session;
+import com.AdrianAguilar.proyecto.model.Usuario;
 import com.AdrianAguilar.proyecto.view.LoginView;
 
 public class ControllerLogin {
     LoginView vl;
     Repository repo;
+    Session ss;
 
     public ControllerLogin(LoginView vl) {
         this.vl = vl;
@@ -30,14 +32,15 @@ public class ControllerLogin {
             return;
         }
 
-        if (repo.login(username, password)) {
+        Usuario usuario = repo.login(username, password);
+        if (usuario == null) {
             mostrarError();
             return;
         }
 
-
+        ss = new Session(usuario.getUsername(), usuario.getPassword(), usuario.getId());
         SceneManagerController.getInstance();
-        SceneManagerController.getInstance().mostrarMenu(new Contacto(usuario.getId()));
+        SceneManagerController.getInstance().mostrarMenu();
     }
 
     public void mostrarError() {
@@ -63,5 +66,9 @@ public class ControllerLogin {
         vl.getCajaPassWord().setOnKeyPressed(keyEvent -> {
             vl.quitarEstiloError();
         });
+    }
+
+    public Session getSs() {
+        return ss;
     }
 }

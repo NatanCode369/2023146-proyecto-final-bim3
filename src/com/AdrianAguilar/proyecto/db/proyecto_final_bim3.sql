@@ -46,8 +46,9 @@ CREATE VIEW usuarios_view AS
 	SELECT nombre_completo `Nombre`,
 		username `Username`,
         correo `Correo Institucional`,
-        password `Contraseña`,
-        rol `Rol` FROM usuarios;
+        usuarios.password `Contraseña`,
+        rol `Rol`,
+         id FROM usuarios;
 
 ################################################### CRUD Usuarios ############################################################
 DELIMITER $$
@@ -118,9 +119,11 @@ DELIMITER ;
 DELIMITER $$
 	CREATE PROCEDURE sp_Login(IN username_p VARCHAR(30), IN password_p VARCHAR(255))
     BEGIN
-		SELECT * FROM usuarios_view WHERE username = username_p AND password = password_p;
+		SELECT * FROM usuarios_view WHERE `Username`= username_p AND `Contraseña` = password_p;
     END $$
 DELIMITER ;
+
+
 
 ################################################### CRUD Contactos #####################################################
 DELIMITER $$
@@ -141,7 +144,8 @@ CREATE PROCEDURE sp_ReadContactos(IN id_usuario_p INT)
         SELECT nombre `Nombre`,
            telefono `Teléfono`,
            correo `Correo`,
-           direccion `Dirección`
+           direccion `Dirección`,
+           id_usuario
         FROM contactos
         WHERE  id_usuario = id_usuario_p;
     END $$

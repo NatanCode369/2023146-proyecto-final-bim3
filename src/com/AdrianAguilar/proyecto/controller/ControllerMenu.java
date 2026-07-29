@@ -2,6 +2,8 @@ package com.AdrianAguilar.proyecto.controller;
 
 import com.AdrianAguilar.proyecto.model.Contacto;
 import com.AdrianAguilar.proyecto.model.Repository;
+import com.AdrianAguilar.proyecto.model.Session;
+import com.AdrianAguilar.proyecto.model.Usuario;
 import com.AdrianAguilar.proyecto.view.MenuView;
 
 public class ControllerMenu {
@@ -13,8 +15,10 @@ public class ControllerMenu {
         this.repository = new Repository();
     }
 
-    public void actualizarContactos(Contacto contacto) {
-        repository.cargarContactosUsuario(contacto);
+    public void actualizarContactos(Session ss) {
+        if (repository.cargarContactosUsuario(ss.getId()) != null){
+            repository.cargarContactosUsuario(ss.getId());
+        }
     }
 
     public void nuevoContacto() {
@@ -48,7 +52,7 @@ public class ControllerMenu {
         menuView.getBtnEliminarContacto().setDisable(true);
     }
 
-    public void editarContacto() {
+    public void editarContacto(Session ss) {
         menuView.setCajasFormulario(
                 new Contacto(
                         menuView.getTablaContactos().getSelectionModel()
@@ -70,7 +74,8 @@ public class ControllerMenu {
         );
 
         menuView.getBtnGuardarContacto().setOnAction( e -> {
-            actualizarContactos(cc);
+            repository.actualizarContacto(cc);
+            actualizarContactos(ss);
         });
     }
 }

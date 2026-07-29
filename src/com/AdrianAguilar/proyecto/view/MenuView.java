@@ -1,7 +1,10 @@
 package com.AdrianAguilar.proyecto.view;
 
+import com.AdrianAguilar.proyecto.controller.ControllerLogin;
 import com.AdrianAguilar.proyecto.controller.ControllerMenu;
 import com.AdrianAguilar.proyecto.model.Contacto;
+import com.AdrianAguilar.proyecto.model.Session;
+import com.AdrianAguilar.proyecto.model.Usuario;
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
 import javafx.collections.FXCollections;
@@ -21,7 +24,6 @@ import javafx.util.Duration;
 
 public class MenuView {
 
-    private Contacto contacto;
     double x, y;
     private Button btnCrearContacto;
     private Button btnEditarContacto;
@@ -34,14 +36,13 @@ public class MenuView {
     private TextField cajaTelefono;
     private TextField cajaCorreo;
     private TextField cajaDireccion;
+    private ControllerLogin cl;
 
 
-    public MenuView(Contacto contacto) {
-        this.contacto = contacto;
-    }
+    public MenuView() {}
 
     public void initialize() {
-        cm.actualizarContactos(contacto);
+        cm.actualizarContactos(cl.getSs());
         ObservableList<Contacto> list = FXCollections.observableArrayList();
         tablaContactos.setItems(list);
     }
@@ -57,7 +58,7 @@ public class MenuView {
         btnEditarContacto.setPadding(new Insets(5));
         btnEditarContacto.setAlignment(Pos.CENTER);
         btnEditarContacto.setPrefSize(35, 20);
-        btnEditarContacto.setOnAction(e -> cm.editarContacto());
+        btnEditarContacto.setOnAction(e -> cm.editarContacto(cl.getSs()));
 
         btnEliminarContacto = new Button(" Nuevo Contacto ");
         btnEliminarContacto.setPadding(new Insets(5));
@@ -153,10 +154,6 @@ public class MenuView {
         return btnCrearContacto;
     }
 
-    public void setBtnCrearContacto(Button btnCrearContacto) {
-        this.btnCrearContacto = btnCrearContacto;
-    }
-
     public Button getBtnEditarContacto() {
         return btnEditarContacto;
     }
@@ -169,72 +166,36 @@ public class MenuView {
         return btnEliminarContacto;
     }
 
-    public void setBtnEliminarContacto(Button btnEliminarContacto) {
-        this.btnEliminarContacto = btnEliminarContacto;
-    }
-
     public Button getBtnCerrarSesion() {
         return btnCerrarSesion;
-    }
-
-    public void setBtnCerrarSesion(Button btnCerrarSesion) {
-        this.btnCerrarSesion = btnCerrarSesion;
     }
 
     public Button getBtnGuardarContacto() {
         return btnGuardarContacto;
     }
 
-    public void setBtnGuardarContacto(Button btnGuardarContacto) {
-        this.btnGuardarContacto = btnGuardarContacto;
-    }
-
     public VBox getFormulario() {
         return formulario;
-    }
-
-    public void setFormulario(VBox formulario) {
-        this.formulario = formulario;
     }
 
     public TableView<Contacto> getTablaContactos() {
         return tablaContactos;
     }
 
-    public void setTablaContactos(TableView<Contacto> tablaContactos) {
-        this.tablaContactos = tablaContactos;
-    }
-
     public TextField getCajaNombre() {
         return cajaNombre;
-    }
-
-    public void setCajaNombre(TextField cajaNombre) {
-        this.cajaNombre = cajaNombre;
     }
 
     public TextField getCajaTelefono() {
         return cajaTelefono;
     }
 
-    public void setCajaTelefono(TextField cajaTelefono) {
-        this.cajaTelefono = cajaTelefono;
-    }
-
     public TextField getCajaCorreo() {
         return cajaCorreo;
     }
 
-    public void setCajaCorreo(TextField cajaCorreo) {
-        this.cajaCorreo = cajaCorreo;
-    }
-
     public TextField getCajaDireccion() {
         return cajaDireccion;
-    }
-
-    public void setCajaDireccion(TextField cajaDireccion) {
-        this.cajaDireccion = cajaDireccion;
     }
     
     public void setCajasFormulario(Contacto contacto) {

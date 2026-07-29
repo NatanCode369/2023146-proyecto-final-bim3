@@ -16,6 +16,14 @@ public class Contacto {
         this.direccionContacto = direccionContacto;
     }
 
+    public Contacto(String nombreContacto, String telefonoContacto, String correoContacto, String direccionContacto, int usuarioIdContacto) {
+        this.nombreContacto = nombreContacto;
+        this.telefonoContacto = telefonoContacto;
+        this.correoContacto = correoContacto;
+        this.direccionContacto = direccionContacto;
+        this.usuarioIdContacto = usuarioIdContacto;
+    }
+
     public Contacto(int usuarioIdContacto) {
         this.usuarioIdContacto = usuarioIdContacto;
     }
