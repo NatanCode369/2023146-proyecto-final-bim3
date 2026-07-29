@@ -1,8 +1,7 @@
-package com.AdrianAguilar.Proyecto.View;
-
-import com.AdrianAguilar.Proyecto.Controller.ControllerRegistro;
-import com.AdrianAguilar.Proyecto.Model.ImageFactory;
-import com.AdrianAguilar.Proyecto.Model.Imagenes;
+package com.AdrianAguilar.proyecto.view;
+import com.AdrianAguilar.proyecto.controller.ControllerLogin;
+import com.AdrianAguilar.proyecto.model.ImageFactory;
+import com.AdrianAguilar.proyecto.model.Imagenes;
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Insets;
@@ -10,11 +9,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
@@ -24,74 +19,50 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class RegistroView {
+
+public class LoginView {
     private double x, y;
-    private TextField cajaNombre;
     private TextField cajaUserName;
-    private TextField cajaCorreo;
     private PasswordField cajaPassWord;
-    private PasswordField cajaConfirmPassword;
     private final Alert alert = new Alert(Alert.AlertType.ERROR);
 
-    public RegistroView() {
+    public LoginView() {
     }
 
-    public void registro(Stage primaryStage) {
-        Label titulo = new Label("Registrate");
-        Label labelNombreCompleto = new Label("Ingrese su nombre nompleto");
-        Label labelUserName = new Label("Ingrese un nombre de usuario");
-        Label labelCorreo = new Label("Ingrese un correo");
-        Label labelPass = new Label("Ingrese una contraseña");
-        Label labelConfirmPass = new Label("Confirme la contraseña");
+    public void login(Stage primaryStage) {
+        Label titulo = new Label("Iniciar Sesión");
+        Label labelUserName = new Label("Ingrese su nombre de usuario");
+        Label labelPass = new Label("Ingrese su contraseña");
 
-        cajaNombre = new TextField();
-        cajaNombre.setPrefWidth(Double.MAX_VALUE);
-        cajaNombre.setPrefHeight(20);
-        cajaNombre.setPromptText("  Juan Pérez");
-        
         cajaUserName = new TextField();
         cajaUserName.setPrefWidth(Double.MAX_VALUE);
         cajaUserName.setPrefHeight(20);
-        cajaUserName.setPromptText("  not.juan_perez");
-        
-        cajaCorreo = new TextField();
-        cajaCorreo.setPrefWidth(Double.MAX_VALUE);
-        cajaCorreo.setPrefHeight(20);
-        cajaCorreo.setPromptText("  example@gmail.com");
+        cajaUserName.setPromptText("  example@gmail.com");
 
         cajaPassWord = new PasswordField();
         cajaPassWord.setPrefWidth(Double.MAX_VALUE);
         cajaPassWord.setPrefHeight(20);
         cajaPassWord.setPromptText("  A1B2C3");
-        
-        cajaConfirmPassword = new PasswordField();
-        cajaConfirmPassword.setPrefWidth(Double.MAX_VALUE);
-        cajaConfirmPassword.setPrefHeight(20);
-        cajaConfirmPassword.setPromptText("  A1B2C3");
 
-        Button btnRegistrar = new Button("Ingresar");
-        btnRegistrar.setPrefHeight(35);
-        btnRegistrar.setPrefWidth(Double.MAX_VALUE);
-        btnRegistrar.setCursor(Cursor.HAND);
-        btnRegistrar.setOnAction( ActionEvent -> {
-            cr.registrarUsuario();
-        });
+        Button btnIngresar = new Button("Ingresar");
+        btnIngresar.setPrefHeight(35);
+        btnIngresar.setPrefWidth(Double.MAX_VALUE);
+        btnIngresar.setCursor(Cursor.HAND);
+        btnIngresar.setOnAction(
+                actionEvent -> cl.validarCredenciales()
+        );
 
-        Label reenviarLogin = new Label("¿Ya tienes una cuenta? Inicia Sesión");
-        reenviarLogin.setWrapText(true);
-        reenviarLogin.setPrefHeight(30);
-        reenviarLogin.setCursor(Cursor.HAND);
-        reenviarLogin.setOnMouseClicked( e -> cr.volverLogin());
+        Label reenviarRegistro = new Label("¿Ya tienes una cuenta? Inicia Sesión");
+        reenviarRegistro.setWrapText(true);
+        reenviarRegistro.setPrefHeight(30);
+        reenviarRegistro.setCursor(Cursor.HAND);
+        reenviarRegistro.setOnMouseClicked( e -> cl.volverRegistro());
 
-        VBox cajaFormulario = new VBox(titulo,
-                labelNombreCompleto, cajaNombre,
-                labelUserName, cajaUserName,
-                labelCorreo, cajaCorreo,
-                labelPass, cajaPassWord,
-                labelConfirmPass, cajaConfirmPassword, reenviarLogin);
+        VBox cajaFormulario = new VBox(titulo, labelUserName, cajaUserName,
+                labelPass, cajaPassWord, reenviarRegistro);
         cajaFormulario.setSpacing(10);
 
-        VBox rigthBox = new VBox(cajaFormulario, btnRegistrar);
+        VBox rigthBox = new VBox(cajaFormulario, btnIngresar);
         rigthBox.setAlignment(Pos.CENTER);
         rigthBox.setPrefHeight(180);
         rigthBox.setPrefWidth(300);
@@ -126,8 +97,8 @@ public class RegistroView {
         AnchorPane.setRightAnchor(rigthBox, 60.0);
         AnchorPane.setTopAnchor(btnCerrarPrograma, 15.0);
         AnchorPane.setRightAnchor(btnCerrarPrograma, 15.0);
-        AnchorPane.setTopAnchor(img1, 100.0);
-        AnchorPane.setLeftAnchor(img1, 70.0);
+        /*AnchorPane.setTopAnchor(img1, 100.0);
+        AnchorPane.setLeftAnchor(img1, 70.0);*/
         contenedorMain.setOnMousePressed(
                 mouseEvent -> {
                     x = mouseEvent.getScreenX() - primaryStage.getX();
@@ -142,48 +113,33 @@ public class RegistroView {
         );
 
 
-        Scene scene = new Scene(contenedorMain, 850, 700);
+        Scene scene = new Scene(contenedorMain, 750, 500);
         scene.getStylesheets().add(String.valueOf(getClass().getResource("estilos.css")));
         titulo.getStyleClass().add("titulo");
         rigthBox.getStyleClass().add("right-box");
         contenedorMain.getStyleClass().add("contenedor-main");
         labelUserName.getStyleClass().add("label-login");
         labelPass.getStyleClass().add("label-login");
-        cajaNombre.getStyleClass().add("cajas");
         cajaUserName.getStyleClass().add("cajas");
-        cajaCorreo.getStyleClass().add("cajas");
         cajaPassWord.getStyleClass().add("cajas");
-        cajaConfirmPassword.getStyleClass().add("cajas");
-        btnRegistrar.getStyleClass().add("btn-ingresar");
+        btnIngresar.getStyleClass().add("btn-ingresar");
         btnCerrarPrograma.getStyleClass().add("btn-cerrar");
         img1.getStyleClass().add("img");
-        reenviarLogin.getStyleClass().add("link-label");
+        reenviarRegistro.getStyleClass().add("link-label");
 
         scene.setFill(Color.TRANSPARENT);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
 
-    ControllerRegistro cr = new ControllerRegistro(this);
-
-    public TextField getCajaNombre() {
-        return cajaNombre;
-    }
+    ControllerLogin cl = new ControllerLogin(this);
 
     public TextField getCajaUserName() {
         return cajaUserName;
     }
 
-    public TextField getCajaCorreo() {
-        return cajaCorreo;
-    }
-
     public PasswordField getCajaPassWord() {
         return cajaPassWord;
-    }
-
-    public PasswordField getCajaConfirmPassword() {
-        return cajaConfirmPassword;
     }
 
     public void effectShake(Node... nodes){
@@ -196,39 +152,27 @@ public class RegistroView {
             t.play();
         }
     }
-    
-    public void mostrarMensajeExito(String message) {
-        alert.setTitle("Mensaje de verificación");
-        alert.setHeaderText("Ningún error");
-        alert.setContentText(message);
-    }
 
     public void agregarEstiloError() {
             cajaUserName.getStyleClass().add("error");
             cajaPassWord.getStyleClass().add("error");
-            cajaNombre.getStyleClass().add("error");
-            cajaCorreo.getStyleClass().add("error");
-            cajaConfirmPassword.getStyleClass().add("error");
     }
     public void quitarEstiloError() {
-        cajaUserName.getStyleClass().add("error");
-            cajaPassWord.getStyleClass().add("error");
-            cajaNombre.getStyleClass().add("error");
-            cajaCorreo.getStyleClass().add("error");
-            cajaConfirmPassword.getStyleClass().add("error");
+        cajaUserName.getStyleClass().remove("error");
+        cajaPassWord.getStyleClass().remove("error");
     }
 
-    public void mostrarAlert(String message) {
+    public void mostrarAlert() {
         alert.setTitle("Error");
         alert.setHeaderText("Datos inválidos");
-        alert.setContentText(message);
+        alert.setContentText("Por favor ingrese las credenciales correctas");
         alert.show();
     }
 
-    public void mostrarAlert1(String message) {
+    public void mostrarAlert1() {
         alert.setTitle("Error");
         alert.setHeaderText("Campos Obligatorios");
-        alert.setContentText(message);
+        alert.setContentText("Por favor llene todas las casillas");
         alert.show();
     }
 
@@ -247,3 +191,4 @@ public class RegistroView {
         rt.play();
     }
 }
+

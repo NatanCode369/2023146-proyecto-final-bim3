@@ -1,16 +1,16 @@
-package com.AdrianAguilar.Proyecto.Controller;
+package com.AdrianAguilar.proyecto.controller;
 
-import com.AdrianAguilar.Proyecto.Model.AuthSistema;
-import com.AdrianAguilar.Proyecto.Model.Usuario;
-import com.AdrianAguilar.Proyecto.View.LoginView;
+import com.AdrianAguilar.proyecto.model.Contacto;
+import com.AdrianAguilar.proyecto.model.Repository;
+import com.AdrianAguilar.proyecto.view.LoginView;
 
 public class ControllerLogin {
     LoginView vl;
-    AuthSistema as;
+    Repository repo;
 
     public ControllerLogin(LoginView vl) {
         this.vl = vl;
-        as = new AuthSistema();
+        repo = new Repository();
     }
 
     public void validarCredenciales() {
@@ -30,14 +30,14 @@ public class ControllerLogin {
             return;
         }
 
-        Usuario usuario = as.login(username, password);
-
-        if (usuario == null) {
+        if (repo.login(username, password)) {
             mostrarError();
             return;
         }
+
+
         SceneManagerController.getInstance();
-        SceneManagerController.getInstance().mostrarMenu(usuario);
+        SceneManagerController.getInstance().mostrarMenu(new Contacto(usuario.getId()));
     }
 
     public void mostrarError() {

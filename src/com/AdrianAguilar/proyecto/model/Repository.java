@@ -1,4 +1,4 @@
-package com.AdrianAguilar.Proyecto.Model;
+package com.AdrianAguilar.proyecto.model;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -12,7 +12,7 @@ public class Repository {
      * Devuelve un Usuario si las credenciales existen.
      * En caso contrario devuelve null.
      */
-    public Usuario login(String username, String password) {
+    public boolean login(String username, String password) {
 
         String sql = "{CALL sp_Login(?, ?)}";
 
@@ -28,22 +28,21 @@ public class Repository {
 
             if (result.next()) {
 
-                return new Usuario(
+                Usuario userActual = new Usuario(
                         result.getString("username"),
                         result.getString("correo"),
                         result.getString("password"),
                         result.getString("nombre_completo"),
                         Roles.valueOf(result.getString("rol"))
                 );
-
+                new Contacto(userActual.getId());
+                return statement.executeUpdate() > 0;
             }
 
         } catch (SQLException exception) {
             System.out.println("Error al obtener el resultado de la consulta LOGIN");
         }
-
-        return null;
-
+        return false;
     }
 
     /**
@@ -131,7 +130,7 @@ public class Repository {
     /**
      * Inserta un nuevo usuario.
      */
-    public boolean crearContacto(Contacto contacto) {
+    public void crearContacto(Contacto contacto) {
 
         String sql = "{CALL sp_CreateUsuario(?, ?, ?, ?, ?)}";
 
@@ -148,17 +147,15 @@ public class Repository {
             statement.setString(4, contacto.getDireccionContacto());
             statement.setInt(5, contacto.getUsuarioIdContacto());
 
-            return statement.executeUpdate() > 0;
+            statement.executeUpdate();
 
         } catch (SQLException exception) {
             System.out.println(exception.getMessage());
         }
 
-        return false;
-
     }
 
-    public boolean cargarContactosUsuario(Contacto contacto){
+    public void cargarContactosUsuario(Contacto contacto){
         String sql = "{CALL sp_ReadUsuarios(?)}";
 
         try (
@@ -167,18 +164,17 @@ public class Repository {
         ) {
             statement.setInt(1, contacto.getUsuarioIdContacto());
 
-            return statement.executeUpdate() > 0;
+            statement.executeUpdate();
 
         } catch (SQLException exception) {
             System.out.println(exception.getMessage());
         }
-        return false;
     }
 
      //Actualiza la información de un usuario.
-    public boolean actualizarUsuario(Contacto contacto) {
+    public boolean actualizarContacto(Contacto contacto) {
 
-        String sql = "{CALL sp_UpdateUsuario(?, ?, ?, ?, ?, ?)}";
+        String sql = "{CALL sp_UpdateContacto(?, ?, ?, ?, ?, ?)}";
 
         try (
                 Connection connection = Conexion.getConnection();
@@ -202,9 +198,9 @@ public class Repository {
 
 
      //Elimina un usuario.
-    public boolean eliminarUsuario(Contacto contacto) {
+    public boolean eliminarContacto(Contacto contacto) {
 
-        String sql = "{CALL sp_DeleteUsuario(?, ?)}";
+        String sql = "{CALL sp_DeleteContacto(?, ?)}";
 
         try (
                 Connection connection = Conexion.getConnection();

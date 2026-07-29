@@ -1,9 +1,9 @@
-package com.AdrianAguilar.Proyecto.Controller;
+package com.AdrianAguilar.proyecto.controller;
 
-import com.AdrianAguilar.Proyecto.Model.Repository;
-import com.AdrianAguilar.Proyecto.Model.Roles;
-import com.AdrianAguilar.Proyecto.Model.Usuario;
-import com.AdrianAguilar.Proyecto.View.RegistroView;
+import com.AdrianAguilar.proyecto.model.Repository;
+import com.AdrianAguilar.proyecto.model.Roles;
+import com.AdrianAguilar.proyecto.model.Usuario;
+import com.AdrianAguilar.proyecto.view.RegistroView;
 
 public class ControllerRegistro {
 

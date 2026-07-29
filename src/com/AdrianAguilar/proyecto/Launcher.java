@@ -1,4 +1,4 @@
-package com.AdrianAguilar.Proyecto;
+package com.AdrianAguilar.proyecto;
 
 public class Launcher {
     public static void main(String[] args) {

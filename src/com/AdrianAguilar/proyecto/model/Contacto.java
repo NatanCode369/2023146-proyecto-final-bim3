@@ -1,4 +1,4 @@
-package com.AdrianAguilar.Proyecto.Model;
+package com.AdrianAguilar.proyecto.model;
 
 public class Contacto {
     private int id;
@@ -8,14 +8,16 @@ public class Contacto {
     private String direccionContacto;
     private int usuarioIdContacto;
 
-    public Contacto(int id, String nombreContacto, String telefonoContacto, String correoContacto
-            , int usuarioIdContacto, String direccionContacto) {
-        this.id = id;
+    public Contacto(String nombreContacto, String telefonoContacto, String correoContacto
+            , String direccionContacto) {
         this.nombreContacto = nombreContacto;
         this.telefonoContacto = telefonoContacto;
         this.correoContacto = correoContacto;
-        this.usuarioIdContacto = usuarioIdContacto;
         this.direccionContacto = direccionContacto;
+    }
+
+    public Contacto(int usuarioIdContacto) {
+        this.usuarioIdContacto = usuarioIdContacto;
     }
 
     public String getTelefonoContacto() {

@@ -1,6 +1,6 @@
-package com.AdrianAguilar.Proyecto;
+package com.AdrianAguilar.proyecto;
 
-import com.AdrianAguilar.Proyecto.Controller.SceneManagerController;
+import com.AdrianAguilar.proyecto.controller.SceneManagerController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;

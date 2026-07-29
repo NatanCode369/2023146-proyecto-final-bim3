@@ -1,9 +1,9 @@
-package com.AdrianAguilar.Proyecto.Controller;
+package com.AdrianAguilar.proyecto.controller;
 
-import com.AdrianAguilar.Proyecto.Model.Usuario;
-import com.AdrianAguilar.Proyecto.View.MenuView;
-import com.AdrianAguilar.Proyecto.View.LoginView;
-import com.AdrianAguilar.Proyecto.View.RegistroView;
+import com.AdrianAguilar.proyecto.model.Contacto;
+import com.AdrianAguilar.proyecto.view.MenuView;
+import com.AdrianAguilar.proyecto.view.LoginView;
+import com.AdrianAguilar.proyecto.view.RegistroView;
 import javafx.stage.Stage;
 
 public class SceneManagerController {
@@ -57,10 +57,10 @@ public class SceneManagerController {
     }
 
     // MENU
-    public void mostrarMenu(Usuario usuario){
-
+    public void mostrarMenu(Contacto contacto){
         verificarStage();
-        MenuView menuView = new MenuView(usuario);
+        MenuView menuView = new MenuView(contacto);
+        menuView.initialize();
         menuView.menuBienvenida(stage);
 
     }

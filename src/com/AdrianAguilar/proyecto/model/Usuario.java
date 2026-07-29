@@ -1,4 +1,4 @@
-package com.AdrianAguilar.Proyecto.Model;
+package com.AdrianAguilar.proyecto.model;
 
 public class Usuario {
 

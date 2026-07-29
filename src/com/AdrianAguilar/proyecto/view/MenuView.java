@@ -1,9 +1,11 @@
-package com.AdrianAguilar.Proyecto.View;
+package com.AdrianAguilar.proyecto.view;
 
-import com.AdrianAguilar.Proyecto.Model.Contacto;
-import com.AdrianAguilar.Proyecto.Model.Usuario;
+import com.AdrianAguilar.proyecto.controller.ControllerMenu;
+import com.AdrianAguilar.proyecto.model.Contacto;
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -19,7 +21,7 @@ import javafx.util.Duration;
 
 public class MenuView {
 
-    private final Usuario usuario;
+    private Contacto contacto;
     double x, y;
     private Button btnCrearContacto;
     private Button btnEditarContacto;
@@ -34,8 +36,14 @@ public class MenuView {
     private TextField cajaDireccion;
 
 
-    public MenuView(Usuario usuario) {
-        this.usuario = usuario;
+    public MenuView(Contacto contacto) {
+        this.contacto = contacto;
+    }
+
+    public void initialize() {
+        cm.actualizarContactos(contacto);
+        ObservableList<Contacto> list = FXCollections.observableArrayList();
+        tablaContactos.setItems(list);
     }
 
     public void menuBienvenida(Stage primaryStage) {
@@ -43,11 +51,13 @@ public class MenuView {
         btnCrearContacto.setPadding(new Insets(5));
         btnCrearContacto.setAlignment(Pos.CENTER);
         btnCrearContacto.setPrefSize(35, 20);
+        btnCrearContacto.setOnAction(e -> cm.nuevoContacto());
 
         btnEditarContacto = new Button(" Nuevo Contacto ");
         btnEditarContacto.setPadding(new Insets(5));
         btnEditarContacto.setAlignment(Pos.CENTER);
         btnEditarContacto.setPrefSize(35, 20);
+        btnEditarContacto.setOnAction(e -> cm.editarContacto());
 
         btnEliminarContacto = new Button(" Nuevo Contacto ");
         btnEliminarContacto.setPadding(new Insets(5));
@@ -97,8 +107,11 @@ public class MenuView {
         formulario.setPadding(new Insets(5, 15, 5, 15));
         formulario.setPrefSize(250, 300);
         formulario.setAlignment(Pos.CENTER);
+        formulario.setDisable(true);
 
         Label titutloContenedor = new Label("Contactos");
+        tablaContactos.setOnMouseEntered(e -> cm.habilitarBotones());
+        tablaContactos.setOnMouseExited(e -> cm.deshabilitarBotones());
         VBox contenedorTabla = new VBox(titutloContenedor, tablaContactos);
         contenedorTabla.setSpacing(10);
         contenedorTabla.setPadding(new Insets(5, 15, 5, 15));
@@ -133,6 +146,8 @@ public class MenuView {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
+    ControllerMenu cm = new ControllerMenu(this);
 
     public Button getBtnCrearContacto() {
         return btnCrearContacto;
@@ -220,6 +235,13 @@ public class MenuView {
 
     public void setCajaDireccion(TextField cajaDireccion) {
         this.cajaDireccion = cajaDireccion;
+    }
+    
+    public void setCajasFormulario(Contacto contacto) {
+        getCajaNombre().setText(contacto.getCorreoContacto());
+        getCajaTelefono().setText(contacto.getTelefonoContacto());
+        getCajaCorreo().setText(contacto.getCorreoContacto());
+        getCajaDireccion().setText(contacto.getDireccionContacto());
     }
 
     public void animacionImagen(Node node){
